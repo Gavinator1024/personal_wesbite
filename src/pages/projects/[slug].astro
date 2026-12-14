@@ -17,7 +17,14 @@ const facts = [
 <Base title={`${p.name} · Gavin`} description={p.summary}>
   <section class="wrap project-page">
     <a class="back" href="/#projects">← All projects</a>
-    <h1>{p.name}</h1>
+    <div class="title-row">
+      <h1>{p.name}</h1>
+      {p.icon_url ? (
+        <img class="app-icon-lg" src={p.icon_url} alt={`${p.name} app icon`} width="160" height="160" />
+      ) : (
+        <span class="app-icon-lg icon-placeholder" aria-hidden="true">{p.name.charAt(0)}</span>
+      )}
+    </div>
     <p class="prose" style="margin-top:2rem">{p.summary}</p>
     <dl class="facts">
       {facts.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}

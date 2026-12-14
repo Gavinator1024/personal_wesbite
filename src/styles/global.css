@@ -93,8 +93,9 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 0.95; }
 .project-list { list-style: none; margin: 0; padding: 0; counter-reset: p; }
 .project {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 4.5rem 1fr auto;
   gap: 0 1.5rem;
+  align-items: start;
   padding-block: 2.5rem;
   border-top: 1px solid var(--line);
 }
@@ -110,6 +111,18 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 0.95; }
 .links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.25rem; font-weight: 700; }
 .links a { text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
 .empty { color: var(--muted); }
+
+/* App icons */
+.app-icon { display: block; width: clamp(4.5rem, 9vw, 7rem); aspect-ratio: 1; }
+.app-icon img, .app-icon .icon-placeholder { width: 100%; height: 100%; border-radius: 22%; }
+.icon-placeholder {
+  display: grid; place-items: center;
+  border: 2px dashed var(--line); color: var(--muted);
+  font-weight: 900; font-size: 2.25rem; letter-spacing: -0.04em;
+}
+.title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.app-icon-lg { width: clamp(5rem, 14vw, 10rem); height: auto; aspect-ratio: 1; border-radius: 22%; flex-shrink: 0; }
+.app-icon-lg.icon-placeholder { font-size: 3.5rem; }
 
 /* Embed */
 .embed { margin-top: 1.5rem; }
@@ -132,8 +145,10 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 0.95; }
 .interest img { margin-top: 1.5rem; width: 100%; max-width: 22rem; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 @media (max-width: 720px) {
   .interest { grid-template-columns: 1fr; gap: 1rem; }
-  .project { grid-template-columns: 1fr; }
-  .project .num { padding-top: 0; margin-bottom: 0.5rem; }
+  .project { grid-template-columns: 1fr auto; }
+  .project .num { grid-column: 1 / -1; padding-top: 0; margin-bottom: 0.5rem; }
+  .project > div { grid-column: 1 / -1; grid-row: 3; }
+  .project .app-icon { grid-column: 1; grid-row: 2; width: 4rem; margin-bottom: 1rem; }
 }
 
 /* Contact */

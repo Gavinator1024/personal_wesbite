@@ -29,4 +29,11 @@ const isLive = p.status?.toLowerCase() === 'deployed';
       </details>
     )}
   </div>
+  <a class="app-icon" href={`/projects/${p.slug}`} tabindex="-1" aria-hidden="true">
+    {p.icon_url ? (
+      <img src={p.icon_url} alt="" width="112" height="112" loading="lazy" />
+    ) : (
+      <span class="icon-placeholder">{p.name.charAt(0)}</span>
+    )}
+  </a>
 </li>

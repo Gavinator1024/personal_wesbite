@@ -11,6 +11,7 @@ export type Project = {
   category: string | null;
   embeddable: boolean;
   status: string | null;
+  icon_url: string | null;
 };
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL;
@@ -18,7 +19,7 @@ const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const supabase = url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
 
 const columns =
-  'slug, name, started, summary, built_with, tech, live_url, category, embeddable, status';
+  'slug, name, started, summary, built_with, tech, live_url, category, embeddable, status, icon_url';
 
 /** Published projects, oldest first. Row-level security only returns rows marked show_on_site. */
 export async function getProjects(): Promise<Project[]> {
