@@ -1,0 +1,33 @@
+---
+import { formatStarted, hostOf, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project: p, index } = Astro.props;
+const isLive = p.status?.toLowerCase() === 'deployed';
+---
+<li class="project">
+  <span class="num">{String(index + 1).padStart(2, '0')}</span>
+  <div>
+    <h3><a href={`/projects/${p.slug}`}>{p.name}</a></h3>
+    <p class="meta">
+      {p.status && <span class:list={['status', { live: isLive }]}>{p.status}</span>}
+      {p.started && <span>Started {formatStarted(p.started)}</span>}
+      {p.tech && <span>{p.tech}</span>}
+    </p>
+    <p class="summary">{p.summary}</p>
+    <div class="links">
+      {p.live_url && <a href={p.live_url} target="_blank" rel="noopener">Open {hostOf(p.live_url)} ↗</a>}
+      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener">Code ↗</a>}
+      <a href={`/projects/${p.slug}`}>Details →</a>
+    </div>
+    {p.embeddable && p.live_url && (
+      <details class="embed">
+        <summary>Try it here</summary>
+        <iframe data-src={p.live_url} title={`${p.name}, live`} loading="lazy"></iframe>
+      </details>
+    )}
+  </div>
+</li>

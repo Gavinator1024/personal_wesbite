@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import EmbedLoader from '../../components/EmbedLoader.astro';
+import { formatStarted, getProject, hostOf } from '../../lib/projects';
+
+const project = await getProject(Astro.params.slug ?? '');
+if (!project) return new Response(null, { status: 404, statusText: 'Not found' });
+const p = project;
+
+const facts = [
+  ['Status', p.status],
+  ['Started', formatStarted(p.started)],
+  ['Stack', p.tech],
+  ['Built with', p.built_with],
+].filter(([, value]) => value);
+---
+<Base title={`${p.name} · Gavin`} description={p.summary}>
+  <section class="wrap project-page">
+    <a class="back" href="/#projects">← All projects</a>
+    <h1>{p.name}</h1>
+    <p class="prose" style="margin-top:2rem">{p.summary}</p>
+    <dl class="facts">
+      {facts.map(([label, value]) => (<><dt>{label}</dt><dd>{value}</dd></>))}
+    </dl>
+    <div class="links" style="margin-top:2.5rem">
+      {p.live_url && <a href={p.live_url} target="_blank" rel="noopener">Open {hostOf(p.live_url)} ↗</a>}
+      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener">Code ↗</a>}
+    </div>
+    {p.embeddable && p.live_url && (
+      <details class="embed" open>
+        <summary>Try it here</summary>
+        <iframe src={p.live_url} title={`${p.name}, live`} loading="lazy"></iframe>
+      </details>
+    )}
+  </section>
+  <EmbedLoader />
+</Base>

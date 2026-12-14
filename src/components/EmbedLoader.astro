@@ -1,0 +1,9 @@
+<script>
+  // Only load an embedded app once its "Try it here" panel is opened.
+  document.querySelectorAll<HTMLDetailsElement>('details.embed').forEach((el) => {
+    el.addEventListener('toggle', () => {
+      const frame = el.querySelector('iframe');
+      if (el.open && frame && !frame.src) frame.src = frame.dataset.src ?? '';
+    });
+  });
+</script>

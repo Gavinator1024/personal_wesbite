@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectEntry from '../components/ProjectEntry.astro';
+import EmbedLoader from '../components/EmbedLoader.astro';
+import { getProjects, type Project } from '../lib/projects';
+
+let projects: Project[] = [];
+let loadError = false;
+try {
+  projects = await getProjects();
+} catch (err) {
+  console.error('Failed to load projects', err);
+  loadError = true;
+}
+
+const interests = [
+  {
+    title: 'The Physical',
+    quote:
+      'No man has the right to be an amateur in the matter of physical training. It is a shame for a man to grow old without seeing the beauty and strength of which his body is capable.',
+    by: 'Socrates',
+    image: { src: '/hockey-stride.jpg', alt: 'Gavin mid-stride on the ice, playing hockey' },
+  },
+  {
+    title: 'The Artistic',
+    quote: "Don't try to be the next me. Be the first you.",
+    by: 'Dwayne Johnson',
+  },
+  {
+    title: 'The Spiritual',
+    quote:
+      'Wanderers were those who sought their home, not those who left it.',
+    by: 'Howard Fast',
+  },
+];
+
+const contact = [
+  { label: 'GitHub', href: 'https://github.com/Gavinator1024' },
+];
+---
+<Base>
+  <section class="hero wrap" id="top">
+    <h1>Gavin<span class="dot">.</span></h1>
+    <p class="lede">I build <em>learning tools</em> for the web: small apps that help people pick up a new skill.</p>
+  </section>
+
+  <section class="wrap" id="about">
+    <p class="eyebrow"><b>01</b>About</p>
+    <div class="prose">
+      <p class="placeholder">
+        Background coming soon. This section will hold a short bio: who I am, what I do now, and why I
+        build learning tools.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <p class="eyebrow"><b>02</b>Projects, oldest first</p>
+    {loadError ? (
+      <p class="empty">Projects couldn't load right now. Try again in a minute.</p>
+    ) : projects.length === 0 ? (
+      <p class="empty">Projects are on the way.</p>
+    ) : (
+      <ol class="project-list">
+        {projects.map((project, index) => <ProjectEntry project={project} index={index} />)}
+      </ol>
+    )}
+  </section>
+
+  <section class="wrap" id="interests">
+    <p class="eyebrow"><b>03</b>Interests</p>
+    <div class="interests">
+      {interests.map((i) => (
+        <div class="interest">
+          <h3>{i.title}</h3>
+          <div>
+            <blockquote>
+              <p>“{i.quote}”</p>
+              <cite>— {i.by}</cite>
+            </blockquote>
+            {i.image && <img src={i.image.src} alt={i.image.alt} loading="lazy" width="640" height="480" />}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <p class="eyebrow"><b>04</b>Contact</p>
+    <h2>Say hello<span class="dot">.</span></h2>
+    <ul class="contact-links">
+      {contact.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.label} ↗</a></li>)}
+    </ul>
+  </section>
+  <EmbedLoader />
+</Base>

@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/inter-tight';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Gavin',
+  description = 'Gavin builds learning tools for the web. Projects, interests and how to get in touch.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='76' font-family='Arial Black,sans-serif' font-size='72' font-weight='900' text-anchor='middle' fill='%23ff4d1a'>G</text></svg>" />
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a href="/" class="mark">Gavin<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#interests">Interests</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <span>© {new Date().getFullYear()} Gavin</span>
+      <a href="#">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
