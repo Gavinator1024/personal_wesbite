@@ -122,6 +122,13 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 0.95; }
 .interest h3 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 900; }
 .interest blockquote { margin: 0; font-size: 1.15rem; }
 .interest cite { display: block; margin-top: 0.75rem; font-style: normal; font-weight: 700; color: var(--muted); font-size: 0.95rem; }
+.photo-placeholder {
+  margin-top: 1.5rem; width: 100%; max-width: 22rem; aspect-ratio: 4 / 3;
+  display: grid; place-items: center; text-align: center; padding: 1rem;
+  border: 2px dashed var(--line); color: var(--muted); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 35%, transparent) 14px 15px);
+}
 .interest img { margin-top: 1.5rem; width: 100%; max-width: 22rem; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 @media (max-width: 720px) {
   .interest { grid-template-columns: 1fr; gap: 1rem; }
@@ -132,8 +139,15 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 0.95; }
 /* Contact */
 .contact h2 { font-size: clamp(3rem, 11vw, 8.5rem); font-weight: 900; letter-spacing: -0.055em; }
 .contact h2 .dot { color: var(--accent); }
-.contact-links { list-style: none; padding: 0; margin: 3rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; font-size: 1.35rem; font-weight: 700; }
-.contact-links a { text-decoration: none; border-bottom: 3px solid var(--accent); }
+.contact-email { margin: 2.5rem 0 0; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; max-width: 42rem; }
+.contact-form label { display: grid; gap: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.contact-form .full { grid-column: 1 / -1; }
+.contact-form input, .contact-form textarea { font: inherit; font-size: 1rem; letter-spacing: normal; text-transform: none; color: var(--fg); background: transparent; border: 0; border-bottom: 2px solid var(--line); padding: 0.6rem 0; resize: vertical; }
+.contact-form input:disabled, .contact-form textarea:disabled { cursor: not-allowed; }
+.form-foot { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; color: var(--muted); font-size: 0.95rem; }
+.contact-form button { font: inherit; font-weight: 800; background: var(--fg); color: var(--bg); border: 0; padding: 0.85rem 2rem; opacity: 0.35; cursor: not-allowed; }
+@media (max-width: 720px) { .contact-form { grid-template-columns: 1fr; } }
 
 /* Project page */
 .back { display: inline-block; margin-bottom: 3rem; font-weight: 700; text-decoration: none; }

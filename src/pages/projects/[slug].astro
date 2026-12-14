@@ -24,7 +24,6 @@ const facts = [
     </dl>
     <div class="links" style="margin-top:2.5rem">
       {p.live_url && <a href={p.live_url} target="_blank" rel="noopener">Open {hostOf(p.live_url)} ↗</a>}
-      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener">Code ↗</a>}
     </div>
     {p.embeddable && p.live_url && (
       <details class="embed" open>

@@ -25,18 +25,19 @@ const interests = [
     title: 'The Artistic',
     quote: "Don't try to be the next me. Be the first you.",
     by: 'Dwayne Johnson',
+    placeholder: 'Artistic photo coming soon',
   },
   {
     title: 'The Spiritual',
     quote:
       'Wanderers were those who sought their home, not those who left it.',
     by: 'Howard Fast',
+    placeholder: 'Spiritual photo coming soon',
   },
 ];
 
-const contact = [
-  { label: 'GitHub', href: 'https://github.com/Gavinator1024' },
-];
+// Placeholder until the custom email address is set up.
+const contactEmail = 'contact@gavin.com';
 ---
 <Base>
   <section class="hero wrap" id="top">
@@ -55,7 +56,7 @@ const contact = [
   </section>
 
   <section class="wrap" id="projects">
-    <p class="eyebrow"><b>02</b>Projects, oldest first</p>
+    <p class="eyebrow"><b>02</b>Projects</p>
     {loadError ? (
       <p class="empty">Projects couldn't load right now. Try again in a minute.</p>
     ) : projects.length === 0 ? (
@@ -78,7 +79,13 @@ const contact = [
               <p>“{i.quote}”</p>
               <cite>— {i.by}</cite>
             </blockquote>
-            {i.image && <img src={i.image.src} alt={i.image.alt} loading="lazy" width="640" height="480" />}
+            {i.image ? (
+              <img src={i.image.src} alt={i.image.alt} loading="lazy" width="640" height="480" />
+            ) : (
+              <div class="photo-placeholder" role="img" aria-label={i.placeholder}>
+                <span>{i.placeholder}</span>
+              </div>
+            )}
           </div>
         </div>
       ))}
@@ -88,9 +95,16 @@ const contact = [
   <section class="wrap contact" id="contact">
     <p class="eyebrow"><b>04</b>Contact</p>
     <h2>Say hello<span class="dot">.</span></h2>
-    <ul class="contact-links">
-      {contact.map((c) => <li><a href={c.href} target="_blank" rel="noopener">{c.label} ↗</a></li>)}
-    </ul>
+    <p class="contact-email">{contactEmail}</p>
+    <form class="contact-form" aria-describedby="form-note" onsubmit="return false">
+      <label>Name<input type="text" name="name" disabled /></label>
+      <label>Email<input type="email" name="email" disabled /></label>
+      <label class="full">Message<textarea name="message" rows="5" disabled></textarea></label>
+      <div class="full form-foot">
+        <button type="submit" disabled>Send</button>
+        <span id="form-note">Contact form coming soon.</span>
+      </div>
+    </form>
   </section>
   <EmbedLoader />
 </Base>

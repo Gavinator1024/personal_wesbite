@@ -20,7 +20,6 @@ const isLive = p.status?.toLowerCase() === 'deployed';
     <p class="summary">{p.summary}</p>
     <div class="links">
       {p.live_url && <a href={p.live_url} target="_blank" rel="noopener">Open {hostOf(p.live_url)} ↗</a>}
-      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener">Code ↗</a>}
       <a href={`/projects/${p.slug}`}>Details →</a>
     </div>
     {p.embeddable && p.live_url && (
